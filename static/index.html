@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Wayfinder — Multi-Agent Travel Planner</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Wayfinder home"><span class="brand-mark">W</span> wayfinder</a>
+      <span class="topbar-note">A thoughtful plan, built together</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">YOUR NEXT JOURNEY, MADE CLEARER</p>
+        <h1>Make room for <em>the good stuff.</em></h1>
+        <p class="hero-copy">Tell us what matters. Five specialist planning agents will work together on a trip that fits your time, interests, and budget.</p>
+      </section>
+
+      <section class="planner-layout">
+        <form id="planner-form" class="form-card">
+          <div class="section-heading">
+            <div><p class="eyebrow">THE DETAILS</p><h2>Plan your trip</h2></div>
+            <span class="step-badge">01 <span>/ 02</span></span>
+          </div>
+
+          <div class="field-grid">
+            <label class="field full">
+              <span>Starting location</span>
+              <input name="starting_location" autocomplete="address-level2" placeholder="e.g. Bengaluru" required minlength="2" maxlength="100">
+            </label>
+            <label class="field full">
+              <span>Preferred destination <small>Optional</small></span>
+              <select name="preferred_destination" id="destination-select">
+                <option value="">Surprise me with a recommendation</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Start date</span>
+              <input name="start_date" type="date" required>
+            </label>
+            <label class="field">
+              <span>End date</span>
+              <input name="end_date" type="date" required>
+            </label>
+            <label class="field">
+              <span>Total budget <small>INR</small></span>
+              <div class="input-prefix"><span>₹</span><input name="total_budget" type="number" min="1" step="1" placeholder="50,000" required></div>
+            </label>
+            <label class="field">
+              <span>Travelers</span>
+              <input name="travelers" type="number" min="1" max="30" value="2" required>
+            </label>
+            <fieldset class="field full preference-field">
+              <legend>What do you enjoy?</legend>
+              <div class="chips">
+                <label class="chip"><input type="checkbox" name="preferences" value="Adventure"><span>Adventure</span></label>
+                <label class="chip"><input type="checkbox" name="preferences" value="Nature"><span>Nature</span></label>
+                <label class="chip"><input type="checkbox" name="preferences" value="Historical Places"><span>History</span></label>
+                <label class="chip"><input type="checkbox" name="preferences" value="Beaches"><span>Beaches</span></label>
+                <label class="chip"><input type="checkbox" name="preferences" value="Shopping"><span>Shopping</span></label>
+                <label class="chip"><input type="checkbox" name="preferences" value="Religious Places"><span>Religious places</span></label>
+                <label class="chip"><input type="checkbox" name="preferences" value="Food"><span>Food</span></label>
+              </div>
+            </fieldset>
+            <label class="field">
+              <span>Accommodation</span>
+              <select name="accommodation_preference">
+                <option>Budget</option><option selected>Standard</option><option>Luxury</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Transportation</span>
+              <select name="transportation_preference">
+                <option>Bus</option><option selected>Train</option><option>Flight</option><option>Car</option>
+              </select>
+            </label>
+            <label class="field full">
+              <span>Food preference</span>
+              <select name="food_preference">
+                <option>Vegetarian</option><option>Non-Vegetarian</option><option selected>Both</option>
+              </select>
+            </label>
+          </div>
+          <button class="primary-button" type="submit"><span>Build my travel plan</span><span aria-hidden="true">↗</span></button>
+          <p class="form-footnote">Estimates are for planning only—not live quotes or bookings.</p>
+          <p id="form-error" class="error-message" role="alert" hidden></p>
+        </form>
+
+        <aside class="aside-card">
+          <div class="aside-icon" aria-hidden="true">✳</div>
+          <p class="eyebrow">FIVE MINDS, ONE PLAN</p>
+          <h2>Every detail has a specialist.</h2>
+          <ul class="agent-list">
+            <li><span class="agent-number">01</span><span><b>Destination</b><small>Finds places that fit your interests</small></span></li>
+            <li><span class="agent-number">02</span><span><b>Budget</b><small>Balances the costs and optimizes</small></span></li>
+            <li><span class="agent-number">03</span><span><b>Stay</b><small>Compares lodging categories and areas</small></span></li>
+            <li><span class="agent-number">04</span><span><b>Itinerary</b><small>Builds a comfortable day-by-day pace</small></span></li>
+            <li><span class="agent-number">05</span><span><b>Coordinator</b><small>Brings the recommendations together</small></span></li>
+          </ul>
+          <p class="aside-note">No invented hotel listings, availability, ticket prices, or weather forecasts. We clearly label estimates.</p>
+        </aside>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" hidden>
+        <div id="results-content"></div>
+      </section>
+    </main>
+    <footer><span>WAYFINDER</span><span>Plan thoughtfully. Travel kindly.</span></footer>
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>
