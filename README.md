@@ -61,6 +61,18 @@ python -m uvicorn travel_planner.api:app --reload
 
 Open [http://127.0.0.1:8000](http://127.0.0.1:8000). The API schema is available at [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs).
 
+## Deploy to Render
+
+This repository includes a Render Blueprint in `render.yaml`. To deploy:
+
+1. Push the project to a GitHub repository.
+2. In Render, choose **New +** → **Blueprint** and connect the repository.
+3. Review the `intelligent-travel-planner` web service and deploy it.
+
+The Blueprint installs `requirements.txt`, starts Uvicorn on Render's assigned
+`PORT`, and uses `/health` for service health checks. Once the deploy finishes,
+open the service URL provided by Render.
+
 ## Use and expected output
 
 Enter an origin, trip dates, budget, party size, and preferences. Pick a destination or leave it blank for up to three suggestions. The page displays:

@@ -19,6 +19,11 @@ def home():
     return FileResponse(ROOT / "static" / "index.html")
 
 
+@app.get("/health", include_in_schema=False)
+def health():
+    return {"status": "ok"}
+
+
 @app.get("/api/destinations")
 def destinations():
     from travel_planner.catalog import DESTINATIONS
